@@ -8,21 +8,22 @@ public class CountDown implements Runnable {
     }
 
     public void run() {
-        while( counter.value <20){
+        // wait for flag
+        while(!counter.isUpFinished()){
             try{
                 Thread.sleep(20);
-
             }catch(InterruptedException e){
                 e.printStackTrace();
             }
         }
-
-        while(counter.value > 0) {
-            synchronized(counter) {
-                counter.value--;
-                System.out.println(counter.value);
+        for (int i = 20; i >= 0; i--) {
+            counter .setValue(i);
+            System.out.println("Down: " + i);
+            try {
+                Thread.sleep(100);
+            } catch (InterruptedException e) {
+                e.printStackTrace();
             }
         }
-    }
-    
+    } 
 }
